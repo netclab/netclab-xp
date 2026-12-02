@@ -51,8 +51,8 @@ kubectl get tunnelinterface -n lab
 
 ```console
 NAME                    DEVICE   INTERFACE   TUNNEL-MODE   ADDRESS            MODE      OPER    IKE-SA   WANTS-NAME   SYNCED   READY   COMPOSITION                          AGE
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m54s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m54s
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   8m29s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   8m29s
 ```
 
 ## Rotate the PPK
@@ -75,14 +75,14 @@ kubectl get tunnelinterface -n lab -w
 
 ```console
 NAME                    DEVICE   INTERFACE   TUNNEL-MODE   ADDRESS            MODE      OPER    IKE-SA   WANTS-NAME   SYNCED   READY   COMPOSITION                          AGE
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m57s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m57s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   6m18s
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   6m20s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   lower-layer-down   0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   6m20s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   lower-layer-down   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m18s
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready              1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m20s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready              1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m20s
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   8m32s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   8m32s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   9m56s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   lower-layer-down   0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   9m58s
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready              0/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   9m58s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   lower-layer-down   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   10m
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready              1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   10m
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready              1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   10m
 ```
 
 The new SA, on the PPK:
@@ -154,8 +154,8 @@ changes the mark on both ends. Before the PPK is rotated:
 
 ```console
 r1#show running-config | include ^event manager environment netclab-
-event manager environment netclab-0fb93954 "5af41a49 Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
-event manager environment netclab-e535a9a3 "e46f9be0 Ikev2Keyring/CLASSICAL-KEYRING/R3/psk"
+event manager environment netclab-e535a9a3 "34844b09 Ikev2Keyring/CLASSICAL-KEYRING/R3/psk"
+event manager environment netclab-0fb93954 "01b807b9 Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
 event manager environment netclab-96580d81 "eb60cb7d Ikev2Profile/CLASSICAL-PROFILE/ppk CLASSICAL-KEYRING"
 ```
 
@@ -163,5 +163,5 @@ After, the PPK's mark is new:
 
 ```console
 r1#show running-config | include ^event manager environment netclab-0fb93954
-event manager environment netclab-0fb93954 "a15a673d Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
+event manager environment netclab-0fb93954 "e38765c9 Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
 ```

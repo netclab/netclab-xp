@@ -9,13 +9,13 @@ in [Part 9](part9.md):
 ```console
 $ kubectl get tunnelinterface -n lab
 NAME                    DEVICE   INTERFACE   TUNNEL-MODE   ADDRESS            MODE      OPER    IKE-SA   WANTS-NAME   SYNCED   READY   COMPOSITION                          AGE
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m54s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   5m54s
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   6m10s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   6m10s
 ```
 
 ```console
 r1#show crypto ikev2 sa detailed | include READY|Quantum
-2         10.0.12.1/500         10.0.23.2/500         none/none            READY
+3         10.0.12.1/500         10.0.23.2/500         none/none            READY
       Quantum-safe Encryption using Manual PPK
 ```
 
