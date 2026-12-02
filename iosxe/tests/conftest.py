@@ -321,11 +321,14 @@ def recorded(kind, state):
     return json.loads((FIXTURES / kind / f"{state}.json").read_text())
 
 
-def answered(kind, request, state, method="GET", status=None, synced=True):
+def answered(
+    kind, request, state, method="GET", status=None, synced=True, url=None, updated=None
+):
     """The Request as provider-http leaves it after `method`: the router's answer the one
     recorded for `kind` in `state`; after a write answered with `status`, the body is still
     that GET's, which provider-http keeps until the next GET. Not `synced`: a later GET of
-    an Observe Request answered 404, and the body is still the last 200's."""
+    an Observe Request answered 404, and the body is still the last 200's. `url` is the
+    address the call went to, and `updated` when the provider's cache took the answer."""
     out = observed(request, True)
     out["status"]["conditions"].append(
         {"type": "Synced", "status": "True", "reason": "ReconcileSuccess"}
@@ -340,10 +343,14 @@ def answered(kind, request, state, method="GET", status=None, synced=True):
     response = recorded(kind, state)
     body = response["body"]
     out["status"]["requestDetails"] = {"method": method}
+    if url:
+        out["status"]["requestDetails"]["url"] = url
     out["status"]["response"] = {
         "statusCode": response["statusCode"] if status is None else status,
         "body": body if isinstance(body, str) else json.dumps(body),
     }
+    if updated:
+        out["status"]["cache"] = {"lastUpdated": updated}
     return out
 
 

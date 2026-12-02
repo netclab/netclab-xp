@@ -275,6 +275,60 @@ def test_a_write_that_failed_changes_nothing(render):
     assert ready(rendered) == "False"
 
 
+CAME = "2026-12-02T11:00:58Z"
+LAST = {"generation": 2, "time": "2026-12-02T10:59:58Z"}
+
+
+def confirming(xr):
+    """The XR at generation 3, its last confirmation LAST, for generation 2."""
+    xr["metadata"]["generation"] = 3
+    xr["status"] = {"confirmed": dict(LAST)}
+    return xr
+
+
+def called(render, xr, state, url=None, method="GET", code=None):
+    """The XR rendered after a call answered at CAME: a GET of the router in `state` at the
+    section's own address, unless `url` names another or `method` is a write."""
+    req = request(render, xr)
+    url = url or req["spec"]["forProvider"]["payload"]["baseUrl"]
+    answer = answered(req, state, method, code, url=url, updated=CAME)
+    return render(KIND, xr, [answer], DEVICES)
+
+
+@pytest.mark.parametrize("policy", ["Observe", "Merge", "Replace"])
+def test_a_read_that_finds_the_spec_confirms_its_generation(render, policy):
+    rendered = called(render, confirming(example(policy)), "tunnel-applied")
+    assert status(rendered)["confirmed"] == {"generation": 3, "time": CAME}
+
+
+@pytest.mark.parametrize(
+    ("policy", "state", "url"),
+    [
+        # A value of the spec the router lacks.
+        ("Merge", "tunnel-other-destination", None),
+        # In Replace, a line beyond the spec.
+        ("Replace", "tunnel-shutdown", None),
+        # The spec found, at an address the section no longer has.
+        (
+            "Replace",
+            "tunnel-applied",
+            "https://172.18.0.199/restconf/data/Cisco-IOS-XE-native:native/interface/Tunnel=0",
+        ),
+    ],
+)
+def test_a_read_that_does_not_find_it_keeps_the_last(render, policy, state, url):
+    rendered = called(render, confirming(example(policy)), state, url)
+    assert status(rendered)["confirmed"] == LAST
+
+
+def test_a_write_turns_ready_and_keeps_the_last(render):
+    code = recorded(KIND, "tunnel-patch")["statusCode"]
+    xr = confirming(example("Merge"))
+    rendered = called(render, xr, "tunnel-other-destination", method="PATCH", code=code)
+    assert ready(rendered) == "True"
+    assert status(rendered)["confirmed"] == LAST
+
+
 @pytest.fixture(scope="module")
 def masks(render):
     """The mask in the body for each prefix length of MASKS, one render each."""
