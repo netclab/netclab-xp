@@ -23,7 +23,9 @@ spec:
   # Observe only reads; Merge PATCHes the fields of the spec;
   # Replace PUTs the interface and DELETEs it with the object. The status is
   # the last GET in the shape of the spec; Ready means the mode's write would
-  # change nothing.
+  # change nothing. Ready also turns True once a write succeeds, before any GET
+  # shows it; `status.confirmed` moves only with a GET of the section's address
+  # that found the spec, and keeps the generation of that spec and when it came.
   # Once the tunnel's Request exists, two Requests only read the router: the
   # interface's oper-status and the IKEv2 SAs, of which the one to the tunnel's
   # destination counts; the XR's status carries both as of their last poll.
@@ -146,11 +148,12 @@ spec:
             {{- range $i := until 4 }}{{ $octets = append $octets (index $octet (max 0 (min 8 (sub $length (mul 8 $i))))) }}{{ end }}
             {{- $mask = join "." $octets }}
           {{- end }}
+          {{- $url := "" }}
           {{- if and (not $hold) $dev }}
           {{- $cred := $dev.spec.credentialsSecretRef }}
           {{- $auth := printf "{{ %s:%s:%s }}" $cred.name $ns $cred.key }}
           {{- $native := printf "https://%s/restconf/data/Cisco-IOS-XE-native:native" $dev.spec.address }}
-          {{- $url := printf "%s/interface/Tunnel=%d" $native $number }}
+          {{- $url = printf "%s/interface/Tunnel=%d" $native $number }}
           {{- $tunnel := dict "name" $number }}
           {{- $inner := dict }}
           {{- with $spec.vrf }}{{ $_ := set $tunnel "vrf" (dict "forwarding" .) }}{{ end }}
@@ -276,7 +279,7 @@ spec:
 
           {{- /* ---- the status: the last GET in the shape of the spec, and Ready ---- */}}
           {{- $status := dict }}
-          {{- range $k := list "observed" "drift" "extra" "reverted" }}{{ if hasKey $old $k }}{{ $_ := set $status $k (index $old $k) }}{{ end }}{{ end }}
+          {{- range $k := list "observed" "drift" "extra" "reverted" "confirmed" }}{{ if hasKey $old $k }}{{ $_ := set $status $k (index $old $k) }}{{ end }}{{ end }}
           {{- $present := hasKey $status "observed" }}
           {{- with index $observed "tunnel" }}
           {{- $rs := default (dict) .resource.status }}
@@ -328,6 +331,11 @@ spec:
               {{- $_ := set $status "drift" $drift }}
               {{- $_ := set $status "extra" $more }}
               {{- $present = true }}
+              {{- if and (eq (toString $rs.requestDetails.url) $url) (not $drift) (or (ne $policy "Replace") (not $more)) }}
+                {{- $confirmed := dict "generation" $xr.metadata.generation }}
+                {{- with dig "cache" "lastUpdated" "" $rs }}{{ $_ := set $confirmed "time" . }}{{ end }}
+                {{- $_ := set $status "confirmed" $confirmed }}
+              {{- end }}
             {{- else }}
               {{- $_ := unset $status "observed" }}
               {{- $_ := set $status "drift" list }}

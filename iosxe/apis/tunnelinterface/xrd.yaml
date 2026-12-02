@@ -250,6 +250,18 @@ spec:
                           type: array
                           items:
                             type: string
+              confirmed:
+                type: object
+                description: >-
+                  The last GET that found the spec on the router: the generation of that
+                  spec, and when the provider had the answer. Ready turns True as soon as
+                  a write succeeds; this field moves only once a GET shows the values
+                  written.
+                properties:
+                  generation:
+                    type: integer
+                  time:
+                    type: string
               oper:
                 type: object
                 description: The tunnel as the router reported it at the provider's last poll.
