@@ -63,12 +63,12 @@ tunnelinterface.iosxe.netclab.dev/r1--tunnel0--d311cfe5 condition met
 tunnelinterface.iosxe.netclab.dev/r3--tunnel0--d311cfe5 condition met
 
 NAME                          ADDRESS        SYNCED   READY   COMPOSITION                 AGE
-device.iosxe.netclab.dev/r1   172.18.0.101   True     True    devices.iosxe.netclab.dev   3m34s
-device.iosxe.netclab.dev/r3   172.18.0.103   True     True    devices.iosxe.netclab.dev   3m34s
+device.iosxe.netclab.dev/r1   172.18.0.101   True     True    devices.iosxe.netclab.dev   7m25s
+device.iosxe.netclab.dev/r3   172.18.0.103   True     True    devices.iosxe.netclab.dev   7m25s
 
 NAME                                                      DEVICE   INTERFACE   TUNNEL-MODE   ADDRESS            MODE      OPER    IKE-SA   WANTS-NAME   SYNCED   READY   COMPOSITION                          AGE
-tunnelinterface.iosxe.netclab.dev/r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   3m34s
-tunnelinterface.iosxe.netclab.dev/r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   3m34s
+tunnelinterface.iosxe.netclab.dev/r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m24s
+tunnelinterface.iosxe.netclab.dev/r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m24s
 ```
 
 The tunnel's state follows a provider poll, so `OPER` and `IKE-SA` lag the router by up to
@@ -89,7 +89,7 @@ line above is the proof. The PPK and `keyring ppk` on the router:
 r1#show running-config | include ppk
   ppk manual id PPK-R1R3 key hex 48656C6C6F506F737451756172746E756D Required
  keyring ppk CLASSICAL-KEYRING
-event manager environment netclab-0fb93954 "5af41a49 Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
+event manager environment netclab-0fb93954 "230c6ffd Ikev2Keyring/CLASSICAL-KEYRING/R3/ppk"
 event manager environment netclab-96580d81 "eb60cb7d Ikev2Profile/CLASSICAL-PROFILE/ppk CLASSICAL-KEYRING"
 ```
 
@@ -116,8 +116,20 @@ kubectl get ikev2proposal r1--classical-proposal--3a16aab3 -n lab -o jsonpath='{
 ```
 
 ```console
-{"drift":[],"extra":[{"device":["\"by hand\""],"field":"description"},{"device":["[null]"],"field":"shutdown"}],"time":"2026-11-09T10:16:24Z"}
-{"drift":[{"device":["19"],"field":"group","spec":["20"]}],"extra":[{"device":["19"],"field":"group"}],"time":"2026-11-09T10:16:04Z"}
+{"drift":[],"extra":[{"device":["\"by hand\""],"field":"description"},{"device":["[null]"],"field":"shutdown"}],"time":"2026-12-04T13:39:24Z"}
+{"drift":[{"device":["19"],"field":"group","spec":["20"]}],"extra":[{"device":["19"],"field":"group"}],"time":"2026-12-04T13:39:34Z"}
+```
+
+Ready turns True with the write that puts them back. The poll after it finds the spec on
+the router, and the tunnel's `status.confirmed` names that read: the generation of the spec
+it found, and when.
+
+```bash
+kubectl get tunnelinterface r1--tunnel0--d311cfe5 -n lab -o jsonpath='{.status.confirmed}'
+```
+
+```console
+{"generation":5,"time":"2026-12-04T13:40:24Z"}
 ```
 
 ## Without the PPK
@@ -148,9 +160,10 @@ kubectl kustomize --load-restrictor LoadRestrictionsNone iosxe/scenarios/part9 \
 ikev2policy.iosxe.netclab.dev "r1--classical-policy--17d97755" deleted from lab namespace
 ikev2policy.iosxe.netclab.dev "r3--classical-policy--17d97755" deleted from lab namespace
 ikev2proposal.iosxe.netclab.dev "r1--classical-proposal--3a16aab3" deleted from lab namespace
+ikev2proposal.iosxe.netclab.dev "r3--classical-proposal--3a16aab3" deleted from lab namespace
 tunnelinterface.iosxe.netclab.dev "r1--tunnel0--d311cfe5" deleted from lab namespace
 tunnelinterface.iosxe.netclab.dev "r3--tunnel0--d311cfe5" deleted from lab namespace
-Error from server (This resource is in-use by 7 usage(s), including the *v1beta1.Usage "r1--tunnel0--d311cfe5-18442af96999" (in namespace "lab") by resource TunnelInterface/r1--tunnel0--d311cfe5.): error when deleting "STDIN": admission webhook "nousages.protection.crossplane.io" denied the request: This resource is in-use by 7 usage(s), including the *v1beta1.Usage "r1--tunnel0--d311cfe5-18442af96999" (in namespace "lab") by resource TunnelInterface/r1--tunnel0--d311cfe5.
+Error from server (This resource is in-use by 7 usage(s), including the *v1beta1.Usage "r1--classical-ts--771f3cb2-997009591dc7" (in namespace "lab") by resource IpsecTransformSet/r1--classical-ts--771f3cb2.): error when deleting "STDIN": admission webhook "nousages.protection.crossplane.io" denied the request: This resource is in-use by 7 usage(s), including the *v1beta1.Usage "r1--classical-ts--771f3cb2-997009591dc7" (in namespace "lab") by resource IpsecTransformSet/r1--classical-ts--771f3cb2.
 ...
 ```
 

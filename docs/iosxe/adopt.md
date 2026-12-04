@@ -186,20 +186,22 @@ kubectl get device r1 -n ipsec -o yaml
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:02:18Z"
+  - lastTransitionTime: "2026-12-04T14:02:36Z"
     observedGeneration: 3
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:02:19Z"
+  - lastTransitionTime: "2026-12-04T14:02:36Z"
     observedGeneration: 3
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:02:18Z"
+  - lastTransitionTime: "2026-12-04T14:02:36Z"
+    message: Too many watch events from Request/r1-13b78757ac28 (ipsec). Allowing
+      events periodically.
     observedGeneration: 3
-    reason: WatchCircuitClosed
-    status: "True"
+    reason: WatchCircuitOpen
+    status: "False"
     type: Responsive
   config:
   - exists: false
@@ -295,17 +297,17 @@ kubectl get ikev2proposal r1--classical-proposal--3a16aab3 -n ipsec -o yaml
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:02:20Z"
+  - lastTransitionTime: "2026-12-04T14:02:37Z"
     observedGeneration: 3
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:02:24Z"
+  - lastTransitionTime: "2026-12-04T14:02:40Z"
     observedGeneration: 3
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:02:20Z"
+  - lastTransitionTime: "2026-12-04T14:02:37Z"
     observedGeneration: 3
     reason: WatchCircuitClosed
     status: "True"
@@ -355,17 +357,17 @@ Until Step 5 writes its mark, the profile shows its PPK keyring as drift:
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:04:37Z"
+  - lastTransitionTime: "2026-12-04T14:04:54Z"
     observedGeneration: 4
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:04:37Z"
+  - lastTransitionTime: "2026-12-04T14:04:54Z"
     observedGeneration: 4
     reason: Creating
     status: "False"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:04:36Z"
+  - lastTransitionTime: "2026-12-04T14:04:54Z"
     observedGeneration: 4
     reason: WatchCircuitClosed
     status: "True"
@@ -388,17 +390,17 @@ the router lacks, and what the router has beyond it:
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:04:37Z"
+  - lastTransitionTime: "2026-12-04T14:04:55Z"
     observedGeneration: 4
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:07:37Z"
+  - lastTransitionTime: "2026-12-04T14:07:55Z"
     observedGeneration: 4
     reason: Creating
     status: "False"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:04:37Z"
+  - lastTransitionTime: "2026-12-04T14:04:54Z"
     observedGeneration: 4
     reason: WatchCircuitClosed
     status: "True"
@@ -448,17 +450,17 @@ its mark, and leaves the tunnel's SA as it is:
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:10:20Z"
+  - lastTransitionTime: "2026-12-04T14:10:37Z"
     observedGeneration: 6
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:10:20Z"
+  - lastTransitionTime: "2026-12-04T14:10:37Z"
     observedGeneration: 6
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:10:13Z"
+  - lastTransitionTime: "2026-12-04T14:10:30Z"
     observedGeneration: 6
     reason: WatchCircuitClosed
     status: "True"
@@ -492,17 +494,17 @@ group 19 in place of 20, under `Merge`: 20 is put back, 19 stays and shows in
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:10:14Z"
+  - lastTransitionTime: "2026-12-04T14:10:32Z"
     observedGeneration: 5
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:13:15Z"
+  - lastTransitionTime: "2026-12-04T14:13:32Z"
     observedGeneration: 5
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:10:13Z"
+  - lastTransitionTime: "2026-12-04T14:10:31Z"
     observedGeneration: 5
     reason: WatchCircuitClosed
     status: "True"
@@ -530,7 +532,7 @@ status:
       spec:
       - "20"
     extra: []
-    time: "2026-11-20T15:13:15Z"
+    time: "2026-12-04T14:13:32Z"
 ```
 
 Removing it from the router takes `Replace`.
@@ -560,17 +562,17 @@ At the next poll group 19 is taken off the router, and the description off Tunne
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:14:47Z"
+  - lastTransitionTime: "2026-12-04T14:15:04Z"
     observedGeneration: 6
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:14:48Z"
+  - lastTransitionTime: "2026-12-04T14:15:05Z"
     observedGeneration: 6
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:14:45Z"
+  - lastTransitionTime: "2026-12-04T14:15:03Z"
     observedGeneration: 6
     reason: WatchCircuitClosed
     status: "True"
@@ -592,25 +594,28 @@ status:
     - device:
       - "19"
       field: group
-    time: "2026-11-20T15:14:47Z"
+    time: "2026-12-04T14:15:05Z"
 ---
 status:
   conditions:
-  - lastTransitionTime: "2026-11-20T15:14:47Z"
+  - lastTransitionTime: "2026-12-04T14:15:06Z"
     observedGeneration: 8
     reason: ReconcileSuccess
     status: "True"
     type: Synced
-  - lastTransitionTime: "2026-11-20T15:14:50Z"
+  - lastTransitionTime: "2026-12-04T14:15:07Z"
     observedGeneration: 8
     reason: Available
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-20T15:14:47Z"
+  - lastTransitionTime: "2026-12-04T14:15:04Z"
     observedGeneration: 8
     reason: WatchCircuitClosed
     status: "True"
     type: Responsive
+  confirmed:
+    generation: 8
+    time: "2026-12-04T14:17:07Z"
   drift: []
   extra: []
   observed:
@@ -631,7 +636,7 @@ status:
     - device:
       - '"by hand"'
       field: description
-    time: "2026-11-20T15:14:50Z"
+    time: "2026-12-04T14:15:07Z"
 ```
 
 `Replace` writes the section's keys from their Secrets with every write of the
@@ -699,7 +704,7 @@ crypto ikev2 profile CLASSICAL-PROFILE
 crypto ipsec transform-set CLASSICAL-TS esp-gcm 256
 crypto ipsec profile CLASSICAL-IPSEC
 interface Tunnel0
-event manager environment netclab-de309fce "eba0dc85 Ikev2Keyring/CLASSICAL-KEYRING/R1/ppk"
+event manager environment netclab-de309fce "a95c1770 Ikev2Keyring/CLASSICAL-KEYRING/R1/ppk"
 event manager environment netclab-96580d81 "eb60cb7d Ikev2Profile/CLASSICAL-PROFILE/ppk CLASSICAL-KEYRING"
 ```
 
@@ -728,9 +733,9 @@ needs:
 $ kubectl get ikev2proposal -n ipsec
 NAME                               DEVICE   PROPOSAL             MODE      WANTS-NAME                      SYNCED   READY   COMPOSITION                        AGE
 my-proposal                        r1       LEGACY_PROPOSAL      Observe   r1--legacy-proposal--d8cc32e4   True     False   ikev2proposals.iosxe.netclab.dev   2m10s
-r1--classical-proposal--3a16aab3   r1       CLASSICAL-PROPOSAL   Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m10s
-r1--legacy-proposal--d8cc32e4      r1       LEGACY_PROPOSAL      Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m10s
-r3--classical-proposal--3a16aab3   r3       CLASSICAL-PROPOSAL   Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m10s
+r1--classical-proposal--3a16aab3   r1       CLASSICAL-PROPOSAL   Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m11s
+r1--legacy-proposal--d8cc32e4      r1       LEGACY_PROPOSAL      Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m11s
+r3--classical-proposal--3a16aab3   r3       CLASSICAL-PROPOSAL   Observe                                   True     True    ikev2proposals.iosxe.netclab.dev   2m11s
 ```
 
 The fix is a pull request that renames the file and `metadata.name`. The object under the

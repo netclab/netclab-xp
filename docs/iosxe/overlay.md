@@ -108,8 +108,8 @@ tunnelinterface.iosxe.netclab.dev/r1--tunnel0--d311cfe5 condition met
 tunnelinterface.iosxe.netclab.dev/r3--tunnel0--d311cfe5 condition met
 
 NAME                    DEVICE   INTERFACE   TUNNEL-MODE   ADDRESS            MODE      OPER    IKE-SA   WANTS-NAME   SYNCED   READY   COMPOSITION                          AGE
-r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   4m23s
-r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   4m23s
+r1--tunnel0--d311cfe5   r1       Tunnel0     ipsec-ipv4    192.168.100.1/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m12s
+r3--tunnel0--d311cfe5   r3       Tunnel0     ipsec-ipv4    192.168.100.2/24   Replace   ready   1/1                   True     True    tunnelinterfaces.iosxe.netclab.dev   7m12s
 ```
 
 ## Both VRFs on the router
@@ -122,9 +122,9 @@ r1#show crypto ikev2 sa
 Tunnel-id Local                 Remote                fvrf/ivrf            Status
 3         10.0.12.1/500         10.0.23.2/500         WAN/OVERLAY          READY
       Encr: AES-CBC, keysize: 256, PRF: SHA512, Hash: SHA512, DH Grp:20, Auth sign: PSK, Auth verify: PSK, QR
-      Life/Active Time: 86400/74 sec
-      CE id: 0, Session-id: 7
-      Local spi: 6A5F05130BA8D932       Remote spi: F16095FCCDC0E948
+      Life/Active Time: 86400/73 sec
+      CE id: 0, Session-id: 8
+      Local spi: 6455F57A07966189       Remote spi: 017E7AF26EB1D80B
  IPv6 Crypto IKEv2  SA
 r1#show crypto ikev2 sa detailed | include Quantum
       Quantum-safe Encryption using Manual PPK
@@ -137,7 +137,7 @@ r1#ping vrf OVERLAY 192.168.100.2
 Type escape sequence to abort.
 Sending 5, 100-byte ICMP Echos to 192.168.100.2, timeout is 2 seconds:
 !!!!!
-Success rate is 100 percent (5/5), round-trip min/avg/max = 1/24/114 ms
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/16/80 ms
 ```
 
 ## Changing a VRF
