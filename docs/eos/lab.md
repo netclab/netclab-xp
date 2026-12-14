@@ -88,7 +88,7 @@ Without this the devices come up with no interfaces at all.
 ## The topology
 
 ```bash
-helm repo add netclab https://netclab.github.io/netclab-chart
+helm repo add netclab https://netclab.dev/netclab-chart
 helm repo update netclab
 ```
 
