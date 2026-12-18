@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: netops-agent}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: netops-agent}
+rules:
+- apiGroups: ["aws-vpn.netclab.dev"]
+  resources: ["connections"]
+  verbs: ["get", "list", "watch", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: netops-agent}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: netops-agent}
+subjects:
+- {kind: ServiceAccount, name: netops-agent}

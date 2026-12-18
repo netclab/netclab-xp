@@ -1,0 +1,28 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: netops-agent
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["aws-vpn.netclab.dev"]
+      apiVersions: ["v1alpha1"]
+      operations: ["UPDATE"]
+      resources: ["connections"]
+  matchConditions:
+  - name: the-agent
+    expression: request.userInfo.username == "system:serviceaccount:lab:netops-agent"
+  validations:
+  - expression: object.spec.targetGateway == oldObject.spec.targetGateway
+    message: the agent may tune the tunnels, not change the AWS gateway
+  - expression: object.spec.customerGateway.?tunnelInterfaceSpec.?tcpAdjustMss.orValue(1379) >= 1300
+    message: the agent may not set the tunnels' MSS below 1300
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: netops-agent
+spec:
+  policyName: netops-agent
+  validationActions: ["Deny"]

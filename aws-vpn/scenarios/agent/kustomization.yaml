@@ -1,0 +1,17 @@
+# Scenario: an AI agent changes the Connection edge1-aws.
+#
+# The agent reaches the cluster through an MCP server for Kubernetes, running as the
+# ServiceAccount netops-agent, whose RBAC lets it read and change Connections in `lab`.
+# Until agent-policy is applied, every change RBAC allows passes. Applied beside the
+# Connection of the package's example:
+#
+#   kubectl apply -k aws-vpn/scenarios/agent
+#   kubectl delete -k aws-vpn/scenarios/agent
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lab
+
+resources:
+  - rbac.yaml
+  - mcp.yaml
