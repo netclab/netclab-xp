@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: netops-mcp}
+data:
+  config.toml: |
+    port = "8080"
+    stateless = true
+    toolsets = ["core"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: netops-mcp}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: netops-mcp}}
+  template:
+    metadata: {labels: {app: netops-mcp}}
+    spec:
+      serviceAccountName: netops-agent
+      containers:
+      - name: mcp
+        image: quay.io/containers/kubernetes_mcp_server:v0.2.0
+        args: ["--config", "/etc/kubernetes-mcp-server/config.toml"]
+        ports: [{name: http, containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: http}}
+        volumeMounts:
+        - {name: config, mountPath: /etc/kubernetes-mcp-server}
+      volumes:
+      - {name: config, configMap: {name: netops-mcp}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: netops-mcp}
+spec:
+  selector: {app: netops-mcp}
+  ports: [{name: http, port: 8080, targetPort: http}]

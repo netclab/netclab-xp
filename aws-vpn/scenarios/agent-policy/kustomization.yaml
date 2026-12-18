@@ -1,0 +1,9 @@
+# Scenario: the rule over the agent of aws-vpn/scenarios/agent.
+#
+#   kubectl apply -k aws-vpn/scenarios/agent-policy
+#   kubectl delete -k aws-vpn/scenarios/agent-policy
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - policy.yaml

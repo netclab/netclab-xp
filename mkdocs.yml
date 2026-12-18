@@ -90,6 +90,7 @@ nav:
   - AWS VPN:
       - Overview: aws-vpn/index.md
       - Rotate keys: aws-vpn/keys.md
+      - An AI agent under a policy: aws-vpn/agent.md
       - AWS's sample: aws-vpn/sample.md
 
 extra:
