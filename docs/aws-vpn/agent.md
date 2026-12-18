@@ -15,13 +15,17 @@ The agent reaches the cluster through
 [kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server), an MCP server
 for Kubernetes, nothing built for networks. The MCP server runs in `lab` with the identity
 of the ServiceAccount `netops-agent`, and RBAC gives that account permission to read and
-change Connections there, nothing else:
+change Connections there, and to read the tunnel interfaces they make, nothing else. The
+tunnel interfaces tell the agent whether the router has confirmed a change:
 
 ```yaml
 rules:
 - apiGroups: ["aws-vpn.netclab.dev"]
   resources: ["connections"]
   verbs: ["get", "list", "watch", "patch", "update"]
+- apiGroups: ["iosxe.netclab.dev"]
+  resources: ["tunnelinterfaces"]
+  verbs: ["get", "list", "watch"]
 ```
 
 ```bash
