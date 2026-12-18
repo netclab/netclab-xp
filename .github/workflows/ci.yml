@@ -66,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           # install.sh otherwise takes whatever CLI is current.
-          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.0 sh
+          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.1 sh
           sudo mv ./crossplane /usr/local/bin/crossplane
           crossplane version --client
 
@@ -95,7 +95,7 @@ jobs:
       - name: Install crossplane CLI
         run: |
           set -euo pipefail
-          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.0 sh
+          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.1 sh
           sudo mv ./crossplane /usr/local/bin/crossplane
           crossplane version --client
 
@@ -133,7 +133,7 @@ jobs:
       - name: Install crossplane CLI
         run: |
           set -euo pipefail
-          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.0 sh
+          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.1 sh
           sudo mv ./crossplane /usr/local/bin/crossplane
           crossplane version --client
 
@@ -178,7 +178,7 @@ jobs:
       - name: Install crossplane CLI
         run: |
           set -euo pipefail
-          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.0 sh
+          curl -sfL "https://cli.crossplane.io/install.sh" | XP_VERSION=v2.5.1 sh
           sudo mv ./crossplane /usr/local/bin/crossplane
           crossplane version --client
 
