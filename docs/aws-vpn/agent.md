@@ -82,7 +82,7 @@ the client adds `http://localhost:18080/mcp` as a streamable HTTP server.
 
 ```bash
 kubectl -n lab port-forward svc/netops-mcp 18080:8080 &
-INSPECTOR="npx -y @modelcontextprotocol/inspector@2.20.0 --cli http://localhost:18080/mcp"
+INSPECTOR="npx -y @modelcontextprotocol/inspector@2.21.0 --cli http://localhost:18080/mcp"
 ```
 
 The MCP server's tool `resources_create_or_update` takes the whole Connection as the agent
